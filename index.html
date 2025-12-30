@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>محاكاة لوحة KRS</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f0f0; color: #333; text-align: center; }
+  .section { margin: 20px auto; padding: 15px; background: #fff; border-radius: 10px; width: 80%; max-width: 600px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  .progress-bar { position: relative; width: 100%; height: 25px; background: #eee; border-radius: 12px; overflow: hidden; margin: 10px 0; }
+  .progress { height: 100%; width: 0; background: linear-gradient(90deg, #4caf50, #8bc34a); text-align: right; padding-right: 5px; color: #fff; line-height: 25px; transition: width 0.3s ease; }
+  button { padding: 10px 20px; font-size: 16px; margin-top: 20px; border: none; border-radius: 8px; background: #4caf50; color: #fff; cursor: pointer; }
+  button:hover { background: #45a049; }
+  #floatingButton { position: fixed; top: 20px; right: 20px; z-index: 1000; padding: 12px 18px; font-size: 16px; background: #ff5722; color: #fff; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  #floatingButton:hover { background: #e64a19; }
+</style>
+</head>
+<body>
+<h1>محاكاة لوحة KRS قبل الإطلاق الرسمي</h1>
+
+<div class="section">
+  <h2>PDF الرئيسي</h2>
+  <div class="progress-bar"><div class="progress" id="pdf">0%</div></div>
+</div>
+
+<div class="section">
+  <h2>PPT التقديمي</h2>
+  <div class="progress-bar"><div class="progress" id="ppt">0%</div></div>
+</div>
+
+<div class="section">
+  <h2>One-Pager</h2>
+  <div class="progress-bar"><div class="progress" id="onepager">0%</div></div>
+</div>
+
+<div class="section">
+  <h2>الإنفوغرافيك / البروشور</h2>
+  <div class="progress-bar"><div class="progress" id="infographic">0%</div></div>
+</div>
+
+<div class="section">
+  <h2>التوزيع</h2>
+  <div class="progress-bar"><div class="progress" id="distribution">0%</div></div>
+</div>
+
+<div class="section">
+  <h2>الروابط</h2>
+  <div class="progress-bar"><div class="progress" id="links">0%</div></div>
+</div>
+
+<div class="section">
+  <h2>الأمان</h2>
+  <div class="progress-bar"><div class="progress" id="security">0%</div></div>
+</div>
+
+<button onclick="restartSimulation()">إعادة تشغيل المحاكاة</button>
+<button id="floatingButton" onclick="restartSimulation()">🔄 إعادة تشغيل</button>
+
+<script>
+function simulateProgress(id, speed) {
+  let elem = document.getElementById(id);
+  let width = 0;
+  return new Promise(resolve => {
+    let interval = setInterval(() => {
+      if(width >= 100){
+        clearInterval(interval);
+        elem.innerHTML = '100% ✅ مكتمل';
+        resolve();
+        return;
+      }
+      width += 2;
+      elem.style.width = width + '%';
+      elem.innerHTML = width + '%';
+    }, speed);
+  });
+}
+
+async function startSimulation(){
+  await simulateProgress('pdf', 150);
+  await simulateProgress('ppt', 180);
+  await simulateProgress('onepager', 120);
+  await simulateProgress('infographic', 200);
+  await simulateProgress('distribution', 140);
+  await simulateProgress('links', 160);
+  await simulateProgress('security', 100);
+}
+
+function restartSimulation() {
+  const ids = ['pdf', 'ppt', 'onepager', 'infographic', 'distribution', 'links', 'security'];
+  ids.forEach(id => {
+    let elem = document.getElementById(id);
+    elem.style.width = '0%';
+    elem.innerHTML = '0%';
+  });
+  startSimulation();
+}
+
+window.onload = startSimulation;
+</script>
+</body>
+</html>
